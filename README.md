@@ -1,30 +1,23 @@
 # LineStartMinimized
-- Start Minimized.
-- Reduce splash window.
 
-# How to use
-### Install
-1. Move original `dbghelp.dll` 
+Small launcher that starts PC LINE at logon and auto-closes its main window, leaving it in the system tray.
+
+## Usage
+
+Copy `Launcher.exe` to your Startup folder:
+
 ```
-cd C:\Users\%username%\AppData\Local\LINE\bin\current
-mkdir C:\Users\%username%\AppData\Local\LINE\bin\current\original_dll
-move dbghelp.dll original_dll\dbghelp.dll
+copy x64\Release\Launcher.exe "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\"
 ```
 
-2. Download modified `dbghelp.dll` from GitHub
-
-3. Copy `dbghelp.dll`
-```
-copy C:\Users\%username%\Downloads\dbghelp.dll C:\Users\%username%\AppData\Local\LINE\bin\current\dbghelp.dll
-```
+Turn off LINE's own "Run at Windows startup" option.
 
 ### Uninstall
-1. Move `dbghelp.dll`
+
 ```
-move /Y C:\Users\%username%\AppData\Local\LINE\bin\current\original_dll\dbghelp.dll C:\Users\%username%\AppData\Local\LINE\bin\current\dbghelp.dll
+del "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Launcher.exe"
 ```
 
-# License
-|Name|License|Modified|URL|
-|:--|:--|:--|:--|
-|Detours|MIT|No|https://github.com/microsoft/Detours|
+## License
+
+MIT License (see LICENSE)
